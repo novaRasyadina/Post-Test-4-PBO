@@ -1,5 +1,3 @@
-# Post-Test-4-PBO
-
 # **Manajemen Pre-Order Kain Songket**
 
 Program ini dibuat dengan aplikasi Java untuk mengelola data pre-order kain songket dengan menerapkan konsep OOP. Struktur program dibagi menjadi beberapa package, yaitu model untuk menyimpan struktur data, service untuk logika CRUD, dan main untuk menu interaksi pengguna. Pada bagian model diterapkan inheritance, di mana terdapat superclass PreOrder yang menyimpan atribut umum seperti id, namaPelanggan, alamat, dan jumlah, serta dua subclass yaitu PreOrderSongket yang menambahkan atribut motif dan PreOrderEksklusif yang menambahkan atribut bahan. Fitur yang tersedia dalam program ini meliputi menambah pesanan, melihat daftar pesanan, memperbarui data, menghapus data, serta melakukan pencarian berdasarkan nama pelanggan. Semua data pesanan dikelola menggunakan ArrayList dan input pengguna divalidasi agar lebih aman. Program berjalan secara berulang menampilkan menu utama dan hanya akan berhenti jika pengguna memilih menu keluar.
@@ -8,7 +6,8 @@ Program ini dibuat dengan aplikasi Java untuk mengelola data pre-order kain song
 # Penjelasan Package & Program #
 
 
-<img width="352" height="270" alt="{2745D803-73BE-42FC-BAE1-FD0470A367C5}" src="https://github.com/user-attachments/assets/7e332b4a-1db1-4624-b09c-92ccf0879e9e" />
+<img width="406" height="284" alt="{8DC14FFD-3384-4DF1-8F63-399A05C4614F}" src="https://github.com/user-attachments/assets/70410aab-5cdc-43fa-9772-4bfd16efa76b" />
+
 
 * Package Model 
 Package ini berisi class-class yang mendefinisikan struktur data pesanan. Di dalamnya ada PreOrder.java yang menjadi superclass. Kelas ini menyimpan data umum seperti id, namaPelanggan, alamat, dan jumlah. Selain itu ada dua subclass. Pertama, PreOrderSongket.java yang merupakan subclass dari PreOrder. Kelas ini menambahkan atribut motif untuk membedakan pesanan kain songket. Kedua, PreOrderEksklusif.java juga merupakan subclass dari PreOrder. Kelas ini menambahkan atribut bahan yang khusus untuk kain eksklusif. Jadi, PreOrder adalah superclass, sedangkan PreOrderSongket dan PreOrderEksklusif adalah subclass-nya.
@@ -18,6 +17,28 @@ package Service yang berisi Class PreOrderService.java. class ini bertugas sebag
 
 * Package Main 
 Package ini isinya hanya satu file yaitu MainApp.java. File ini berisi method main yang menjadi titik awal program berjalan. Di sinilah menu ditampilkan ke layar, lalu pengguna bisa memilih aksi seperti tambah pesanan, tampilkan semua, update, hapus, atau cari data. Semua aksi itu tidak ditulis di sini, tapi dipanggil dari kelas layanan yang ada di package Service.
+
+**# Update #**
+
+terdat update dengan di tambahkan nya class abstract dan interface.
+
+<img width="747" height="445" alt="{88D1C826-19C8-4633-9E0A-7A4531A47D19}" src="https://github.com/user-attachments/assets/8b25e3fd-1c32-453f-a784-6ede31af861e" />
+
+class abstract ini berada di package model yang di mana abstract class BasePreOrder yang mendefinisikan aturan umum hitungTotal(double harga). Setiap subclass seperti PreOrderSongket dan PreOrderEksklusif wajib meng override method ini sesuai kebutuhan. Fungsinya untuk abstraction, agar detail perhitungan disembunyikan dan setiap jenis pre-order bisa memiliki logika harga masing-masing.
+
+
+<img width="588" height="233" alt="{712ACB26-D832-4736-BDFB-7B0A4675B0C5}" src="https://github.com/user-attachments/assets/c9ea17dd-4852-44e2-881f-2af7a16178e6" />
+
+selanjutnya adalah penaambahan kelas interface Pembayaran dengan method prosesPembayaran().
+Semua kelas pre-order mengimplementasikan interface ini sehingga dipastikan bahwa setiap pesanan memiliki proses pembayaran yang konsisten.
+
+<img width="761" height="116" alt="{1F4986DC-E406-4A8F-9FE4-53C511627B0F}" src="https://github.com/user-attachments/assets/28dbf7c9-b3d5-4733-ad90-b4efa0b81d98" />
+
+gambar di atas merupakan override di kelas turunan PreOrderEksklusif dari abstract
+
+<img width="737" height="107" alt="{0125A985-CA26-4611-B398-DD24CCF70593}" src="https://github.com/user-attachments/assets/72929c30-f6db-4f22-9c54-b1aa87ebb1fb" />
+
+override dari class turunan PreOrderSongket.
 
 **# Package Model (Superclass PreOrder) #**
 
@@ -56,6 +77,17 @@ Getter dan setter untuk jumlah, mengatur jumlah kain yang dipesan.
 <img width="505" height="187" alt="{99646258-CDCF-49F0-990A-ACE022204CD7}" src="https://github.com/user-attachments/assets/451ad6b5-2824-4587-bbba-86819d8655ec" />
 
 Method toString() dioverride agar saat objek dipanggil, langsung menampilkan informasi pesanan dalam format yang mudah dibaca.
+
+**# update package model superclass (PreOrder) #**
+
+
+pada package model terdapat penambahan implementasi dari class abstract yaitu BasePreOrder yang diguunakan karena class induk hanya mendefinisikan kontrak perhitungan tanpa detail, sementara class PreOrder memberikan implementasi konkret dengan mengalikan harga kain dengan jumlah pesanan.
+
+<img width="806" height="180" alt="{CF91CED2-D4F4-43AA-8ABB-8B26CB8AFDEB}" src="https://github.com/user-attachments/assets/c3d13ef0-67c2-4978-9b4d-99f8eb8def19" />
+<img width="1159" height="169" alt="{E26A1E88-0491-452E-899B-7C4BB9D26CD7}" src="https://github.com/user-attachments/assets/ca2f6280-3d9f-4515-9477-8c84bb283619" />
+
+Implenetasi interface pembayaran, method prosesPembayaran() memperlihatkan bagaimana sebuah class memenuhi kontrak interface, yaitu memberikan perilaku nyata berupa pesan bahwa pembayaran sedang diproses atas nama pelanggan tertentu.
+
 
 **# Package Model (Subclass PreOrderSongket) #**
 
